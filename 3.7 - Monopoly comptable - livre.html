@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.7 - Monopoly comptable - livre</title>
+<meta name="claude:search" content="Livre comptable d'équipe pour un jeu de plateau en classe. L'équipe entre le code d'une opération affiché au projecteur, inscrit l'écriture au journal général et reçoit une correction immédiate; les comptes en T se remplissent, puis l'équipe dresse sa balance de vérification et ses états financiers. Interface mobile, simple et lisible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181c);--ink:light-dark(#17202a,#eef1f4);--soft:light-dark(#f2efe6,#232a31);--line:light-dark(#17202a,#c9d1d9);--mute:light-dark(#5a6470,#9aa5b1);--ok:light-dark(#137a3f,#5fd38d);--bad:light-dark(#b42318,#ff8a80);--acc:#f2c21b;--tc:#1f6fd1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 14px;min-height:44px}
+button.main{background:var(--acc);color:#17202a;border-color:#17202a}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;min-height:44px;background:var(--bg);color:var(--ink);width:100%}
+input.bad,select.bad{border-color:var(--bad);background:light-dark(#fde8e6,#3a1d1b)}
+input.good,select.good{border-color:var(--ok)}
+.code{font-family:"Archivo Black",Lexend,sans-serif;letter-spacing:.06em}
+.n{text-align:right;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--tc);color:#fff;padding:14px 16px 0;position:sticky;top:0;z-index:5}
+header .top{display:flex;align-items:center;gap:12px;max-width:900px;margin:auto}
+header .tb{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--tc);font-weight:700;display:grid;place-items:center;font-size:22px;flex:none}
+header h1{font-family:"Archivo Black";font-size:20px;line-height:1.1;margin:0}
+header h1 small{display:block;font-family:Lexend;font-size:13px;font-weight:400;opacity:.9}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:900px;margin:10px auto 0;scrollbar-width:none}
+nav button{flex:none;background:transparent;color:#fff;border:0;border-radius:10px 10px 0 0;padding:10px 12px;font-size:15px}
+nav button[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:900px;margin:auto;padding:16px}
+h2{font-family:"Archivo Black";font-size:22px;margin:6px 0 10px;line-height:1.15}
+h3{font-size:18px;margin:16px 0 8px}
+.box{border:2px solid var(--line);border-radius:14px;padding:14px;margin:0 0 16px}
+.op{background:var(--soft);border-left:8px solid var(--tc);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:17px}
+.op small{display:block;color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:1 1 auto}
+.row > button{flex:0 0 auto}
+.fb{border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600}
+.fb.ok{background:light-dark(#e3f5ea,#163322);color:var(--ok)}
+.fb.bad{background:light-dark(#fde8e6,#3a1d1b);color:var(--bad)}
+.fb.hint{background:light-dark(#fff6d6,#3a3418);color:light-dark(#6b4e00,#f5d76e)}
+.mute{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:70px minmax(0,1fr) 96px 96px;gap:6px;align-items:center}
+.grid .h{font-size:13px;font-weight:700;color:var(--mute)}
+.grid .nm{font-size:14px;line-height:1.2}
+.grid .nm.cr{padding-left:14px}
+@media(max-width:480px){.grid{grid-template-columns:62px minmax(0,1fr) 82px 82px}table{font-size:13px}th,td{padding:4px 5px}td.cr{padding-left:16px}td.ex{padding-left:10px}}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:6px 10px;align-items:center;padding:8px 0;border-bottom:1px solid light-dark(#ddd,#333)}
+.cls small{display:block;color:var(--mute)}
+@media(max-width:480px){.cls{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-size:14px}
+td.cr{padding-left:28px}
+td.ex{font-style:italic;padding-left:18px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.b1{background:light-dark(#e3f5ea,#163322);color:var(--ok)}.b2{background:light-dark(#fff6d6,#3a3418);color:light-dark(#6b4e00,#f5d76e)}.bc{background:light-dark(#fde8e6,#3a1d1b);color:var(--bad)}
+.scroll{overflow-x:auto}
+.ts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.t h4{margin:0;text-align:center;border-bottom:3px solid var(--line);padding-bottom:4px;font-size:15px}
+.t .cols{display:grid;grid-template-columns:1fr 1fr;min-height:90px}
+.t .cols div{padding:4px 8px;font-size:14px}
+.t .cols div + div{border-left:3px solid var(--line)}
+.t .lbl{font-size:12px;color:var(--mute);font-style:italic}
+.stmt{border:2px solid var(--line);border-radius:10px;overflow:hidden;margin:10px 0}
+.stmt .hd{text-align:center;font-weight:700;padding:8px;border-bottom:2px solid var(--line);line-height:1.3}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid light-dark(#ddd,#333)}
+.sl.sec{font-weight:700;background:var(--soft)}
+.sl.in{padding-left:26px}
+.sl.tot{font-weight:700}
+.plan{columns:2;font-size:14px;margin:8px 0}
+.plan div{break-inside:avoid}
+@media(max-width:480px){.plan{columns:1}}
+.pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.pill{border:2px solid var(--line);border-radius:12px;padding:10px}
+.pill b{display:block;font-size:26px;font-family:"Archivo Black"}
+.lock{background:var(--soft);border-radius:12px;padding:14px}
+.teams{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.teams button{height:64px;font-size:24px;color:#fff;border-color:transparent}
+.teams button[aria-pressed=true]{outline:4px solid var(--acc);outline-offset:2px}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.choices button{text-align:left;font-weight:600}
+.choices button[aria-pressed=true]{background:var(--tc);color:#fff;border-color:var(--tc)}
+.choices .reroll{text-align:center;border-style:dashed;font-weight:700}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}
+#mbox{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:18px;max-width:480px;width:100%}
+</style>
+<header id="hdr"></header>
+<main id="main"><p>Chargement du livre…</p></main>
+<div id="modal" role="dialog" aria-modal="true"><div id="mbox"></div></div>
+
+<script>
+// ===== Noyau partagé : plan comptable, plateau, opérations, codes =====
+const CORE = (() => {
+  const ACC = {
+    100: "Encaisse", 110: "Clients", 120: "Fournitures de bureau", 130: "Assurance payée d'avance", 170: "Immeubles",
+    200: "Fournisseurs", 220: "Produits reçus d'avance", 250: "Emprunt bancaire",
+    300: "Capital", 310: "Prélèvements",
+    400: "Honoraires de gestion", 410: "Produits de location",
+    600: "Loyer", 610: "Électricité", 620: "Publicité", 630: "Réparations", 640: "Salaires",
+  };
+  const NOS = Object.keys(ACC).map(Number);
+  const accName = (no, owner) => no === 300 ? (owner ? owner + " – Capital" : "Capital") : no === 310 ? (owner ? owner + " – Prélèvements" : "Prélèvements") : ACC[no];
+  // A actif · P passif · C capital · R prélèvements · PR produit · CH charge
+  const kind = no => no < 200 ? "A" : no < 300 ? "P" : no === 300 ? "C" : no === 310 ? "R" : no < 500 ? "PR" : "CH";
+  const debitNormal = no => ["A", "R", "CH"].includes(kind(no));
+
+  // ---- plateau (24 cases) ----
+  const P = (name, price, group) => ({ type: "prop", name, price, group, rent: Math.round(price * 0.2 / 50) * 50 });
+  const SQ = [
+    { type: "depart", name: "Départ" },
+    P("Capreol", 1500, "brun"), { type: "chance", name: "Chance" }, P("Hanmer", 1600, "brun"),
+    { type: "elec", name: "Électricité" }, P("Val Thérèse", 2000, "ciel"),
+    { type: "cafe", name: "Café du coin" },
+    P("Val-Caron", 2200, "ciel"), P("Azilda", 2600, "rose"), { type: "chance", name: "Chance" }, P("Chelmsford", 2800, "rose"),
+    { type: "pub", name: "Publicité" },
+    { type: "parc", name: "Stationnement" },
+    P("Lively", 3200, "orange"), P("Copper Cliff", 3400, "orange"), P("Falconbridge", 3600, "rouge"), P("Garson", 3800, "rouge"),
+    { type: "assur", name: "Assurance" },
+    { type: "repar", name: "Réparations urgentes" },
+    P("Minnow Lake", 4200, "jaune"), P("Lac Ramsey", 4500, "jaune"), { type: "chance", name: "Chance" }, P("Moulin à fleur", 5000, "vert"), P("Centre-ville", 5600, "vert"),
+  ];
+  const GROUPS = { brun: "#8a5a3c", ciel: "#7cc6e8", rose: "#d9559a", orange: "#ef8a23", rouge: "#d6332f", jaune: "#f2c21b", vert: "#2f9a57" };
+
+  // ---- dates : index de jour → date (janvier 20X3 et suivants) ----
+  const MONTHS = [["janvier", "janv.", 31], ["février", "févr.", 28], ["mars", "mars", 31], ["avril", "avr.", 30]];
+  function dateOf(idx) {
+    let d = idx;
+    for (const [m, s, n] of MONTHS) { if (d <= n) return { d, m, s, long: d + " " + m + " 20X3", short: d + " " + s }; d -= n; }
+    return { d: 30, m: "avril", s: "avr.", long: "30 avril 20X3", short: "30 avr." };
+  }
+
+  // ---- modèles d'opérations ----
+  // p = { a: montant, x: case ou part comptant, cp: équipe liée }
+  const sqName = x => (SQ[x] && SQ[x].name) || "?";
+  const T = [
+    /*0*/ { txt: p => `Le propriétaire investit ${$(p.a)} comptant pour démarrer l'entreprise.`, l: p => [[100, p.a, 0], [300, 0, p.a]], ex: "Investissement du propriétaire" },
+    /*1*/ { txt: p => `Le propriétaire investit ${$(p.a)} de plus dans l'entreprise.`, l: p => [[100, p.a, 0], [300, 0, p.a]], ex: "Investissement supplémentaire" },
+    /*2*/ { txt: p => `L'entreprise passe le Départ et encaisse ses honoraires de gestion du mois : ${$(p.a)}.`, l: p => [[100, p.a, 0], [400, 0, p.a]], ex: "Honoraires de gestion encaissés" },
+    /*3*/ { txt: p => `L'entreprise achète l'immeuble de ${sqName(p.x)} et paie ${$(p.a)} comptant.`, l: p => [[170, p.a, 0], [100, 0, p.a]], ex: "Achat d'un immeuble comptant" },
+    /*4*/ { txt: p => `L'entreprise achète l'immeuble de ${sqName(p.x)} au prix de ${$(p.a)}. Elle paie la moitié comptant et emprunte le reste à la banque.`, l: p => [[170, p.a, 0], [100, 0, p.a / 2], [250, 0, p.a / 2]], ex: "Achat d'un immeuble, moitié empruntée" },
+    /*5*/ { txt: p => `L'entreprise s'arrête à ${sqName(p.x)}, l'immeuble de l'équipe ${p.cp}, et lui paie un loyer de ${$(p.a)}.`, l: p => [[600, p.a, 0], [100, 0, p.a]], ex: "Loyer payé" },
+    /*6*/ { txt: p => `L'équipe ${p.cp} s'arrête à votre immeuble de ${sqName(p.x)} et vous paie un loyer de ${$(p.a)}.`, l: p => [[100, p.a, 0], [410, 0, p.a]], ex: "Loyer reçu" },
+    /*7*/ { txt: p => `L'entreprise reçoit une facture d'électricité de ${$(p.a)} d'Énergie Nickel. Elle la paiera le mois prochain.`, l: p => [[610, p.a, 0], [200, 0, p.a]], ex: "Facture d'électricité à payer" },
+    /*8*/ { txt: p => `L'entreprise paie ${$(p.a)} comptant pour une annonce dans le journal local.`, l: p => [[620, p.a, 0], [100, 0, p.a]], ex: "Publicité payée" },
+    /*9*/ { txt: p => `L'entreprise paie d'avance ${$(p.a)} pour six mois d'assurance sur ses immeubles.`, l: p => [[130, p.a, 0], [100, 0, p.a]], ex: "Assurance payée d'avance" },
+    /*10*/ { txt: p => `L'entreprise paie ${$(p.a)} comptant pour des réparations urgentes.`, l: p => [[630, p.a, 0], [100, 0, p.a]], ex: "Réparations payées" },
+    /*11*/ { txt: p => `Un client verse ${$(p.a)} d'avance pour la gestion de son immeuble le mois prochain. Le service n'est pas encore rendu.`, l: p => [[100, p.a, 0], [220, 0, p.a]], ex: "Avance reçue d'un client" },
+    /*12*/ { txt: p => `L'entreprise gère un immeuble pour un client et lui envoie une facture de ${$(p.a)}, payable dans 30 jours.`, l: p => [[110, p.a, 0], [400, 0, p.a]], ex: "Honoraires facturés à un client" },
+    /*13*/ { txt: p => `Un client paie ${$(p.a)} sur ce qu'il doit à l'entreprise.`, l: p => [[100, p.a, 0], [110, 0, p.a]], ex: "Paiement reçu d'un client" },
+    /*14*/ { txt: p => `L'entreprise paie ${$(p.a)} à un fournisseur sur ce qu'elle lui doit.`, l: p => [[200, p.a, 0], [100, 0, p.a]], ex: "Paiement à un fournisseur" },
+    /*15*/ { txt: p => `Le propriétaire retire ${$(p.a)} de l'entreprise pour son usage personnel.`, l: p => [[310, p.a, 0], [100, 0, p.a]], ex: "Retrait du propriétaire" },
+    /*16*/ { txt: p => `L'entreprise paie le salaire de son employé : ${$(p.a)}.`, l: p => [[640, p.a, 0], [100, 0, p.a]], ex: "Salaire payé" },
+    /*17*/ { txt: p => `L'entreprise achète des fournitures de bureau de ${$(p.a)} à crédit chez Bureau Nord.`, l: p => [[120, p.a, 0], [200, 0, p.a]], ex: "Fournitures achetées à crédit" },
+    /*18*/ { txt: p => `Le service qu'un client avait payé d'avance est maintenant rendu : ${$(p.a)}.`, l: p => [[220, p.a, 0], [400, 0, p.a]], ex: "Service payé d'avance maintenant rendu" },
+    /*19*/ { txt: p => `L'entreprise emprunte ${$(p.a)} à la banque.`, l: p => [[100, p.a, 0], [250, 0, p.a]], ex: "Emprunt bancaire" },
+    /*20*/ { txt: p => `L'entreprise rembourse ${$(p.a)} sur son emprunt bancaire.`, l: p => [[250, p.a, 0], [100, 0, p.a]], ex: "Remboursement sur l'emprunt" },
+    /*21*/ { txt: p => `L'entreprise gère des immeubles pour un client : ${$(p.a)} en tout. Le client paie ${$(p.x * 50)} comptant et paiera le reste plus tard.`, l: p => [[100, p.x * 50, 0], [110, p.a - p.x * 50, 0], [400, 0, p.a]], ex: "Honoraires, en partie comptant" },
+    /*22*/ { txt: p => `L'entreprise reçoit une facture de ${$(p.a)} pour des réparations. Elle la paiera plus tard.`, l: p => [[630, p.a, 0], [200, 0, p.a]], ex: "Réparations à payer" },
+    /*23*/ { txt: p => `L'entreprise n'a pas assez d'argent pour payer. La banque lui prête ${$(p.a)}.`, l: p => [[100, p.a, 0], [250, 0, p.a]], ex: "Emprunt bancaire" },
+  ];
+  function $(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + "\u00a0$"; }
+
+  // ---- codes : 40 bits + 1 caractère de contrôle, base 32 ----
+  const AL = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  const M40 = (1n << 40n) - 1n, K = 0x9E3779B1n | 1n;
+  const KINV = (() => { let x = 1n; for (let i = 0; i < 6; i++) x = (x * (2n - K * x)) & M40; return x; })();
+  const W = [["team", 3], ["t", 6], ["x", 5], ["cp", 3], ["a", 10], ["day", 7], ["seq", 6]];
+  function chk(s) { let c = 7; for (let i = 0; i < s.length; i++) c = (c * 33 + AL.indexOf(s[i]) * (i + 3)) % 32; return AL[c]; }
+  function encode(f) {
+    const v0 = { ...f, a: f.a / 50 };
+    let v = 0n;
+    for (const [k, b] of W) { const n = BigInt(v0[k] || 0); if (n < 0n || n >= (1n << BigInt(b))) throw new Error("champ " + k); v = (v << BigInt(b)) | n; }
+    v = (v * K) & M40;
+    let s = ""; for (let i = 0; i < 8; i++) { s = AL[Number(v & 31n)] + s; v >>= 5n; }
+    s += chk(s);
+    return s.slice(0, 3) + "-" + s.slice(3, 6) + "-" + s.slice(6);
+  }
+  function clean(code) {
+    return String(code || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/[IL]/g, "1").replace(/O/g, "0").replace(/U/g, "V");
+  }
+  function decode(code) {
+    const s = clean(code);
+    if (s.length !== 9 || chk(s.slice(0, 8)) !== s[8]) return null;
+    let v = 0n; for (const ch of s.slice(0, 8)) v = (v << 5n) | BigInt(AL.indexOf(ch));
+    v = (v * KINV) & M40;
+    const f = {};
+    for (let i = W.length - 1; i >= 0; i--) { const [k, b] = W[i]; f[k] = Number(v & ((1n << BigInt(b)) - 1n)); v >>= BigInt(b); }
+    f.a *= 50;
+    if (!T[f.t] || f.team < 1 || f.team > 5 || f.day < 1) return null;
+    return f;
+  }
+  const lines = f => T[f.t].l(f).filter(l => l[1] || l[2]);
+  const text = f => T[f.t].txt(f);
+
+  return { ACC, NOS, accName, kind, debitNormal, SQ, GROUPS, dateOf, T, lines, text, encode, decode, clean, money: $ };
+})();
+if (typeof module !== "undefined") module.exports = CORE;
+
+</script>
+<script>
+{
+const C = CORE;
+const TEAMC = ["#1f6fd1", "#d9480f", "#1b8a4b", "#7b3fb5", "#2b2b2b"];
+const KEY = "mono-compta-livre-v1";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const $m = C.money;
+const num = v => { const s = String(v ?? "").replace(/[\s$]/g, "").replace(",", "."); if (s === "") return null; const n = Number(s); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+let L = load(), tab = "journal", cur = null, rows = 2, showPlan = false;
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 1) return s; } catch (e) {} return null; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} }
+const $ = id => document.getElementById(id);
+
+// ---------- livres ----------
+function books() { const b = {}; for (const e of L.entries) for (const [no, d, c] of e.lines) b[no] = (b[no] || 0) + d - c; return b; }
+const usedNos = () => Object.keys(books()).map(Number).sort((a, b) => a - b);
+const lastDate = () => C.dateOf(L.entries.reduce((m, e) => Math.max(m, e.f.day), 1));
+const name = no => C.accName(no, L.owner);
+function figures() {
+  const b = books(), sum = k => Object.keys(b).map(Number).filter(no => C.kind(no) === k).reduce((s, no) => s + b[no], 0);
+  const prod = -sum("PR"), ch = sum("CH"), bn = prod - ch;
+  const capDeb = L.entries.filter(e => e.f.t === 0).reduce((s, e) => s + e.f.a, 0);
+  const inv = L.entries.filter(e => e.f.t === 1).reduce((s, e) => s + e.f.a, 0);
+  const prel = sum("R"), capFin = capDeb + inv + bn - prel;
+  return { b, prod, ch, bn, capDeb, inv, prel, capFin, actif: sum("A"), passif: -sum("P") };
+}
+
+// ---------- en-tête et onglets ----------
+const TABS = [["journal", "Journal"], ["t", "Comptes en T"], ["bal", "Balance"], ["etats", "États financiers"], ["res", "Résumé"], ["sav", "Sauvegarde"]];
+function header() {
+  const h = $("hdr");
+  if (!L) { h.innerHTML = `<div class="top"><h1>Monopoly comptable<small>Livre de l'équipe</small></h1></div><nav></nav>`; return; }
+  document.documentElement.style.setProperty("--tc", TEAMC[L.team - 1]);
+  h.innerHTML = `<div class="top"><div class="tb">${L.team}</div><h1>${esc(L.company)}<small>Propriétaire : ${esc(L.owner)} · ${L.entries.length} opérations</small></h1></div>
+  <nav>${TABS.map(([k, t]) => `<button data-t="${k}" ${k === tab ? 'aria-current="page"' : ""}>${t}</button>`).join("")}</nav>`;
+  h.querySelectorAll("nav button").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); window.scrollTo(0, 0); });
+}
+function render() {
+  header();
+  if (!L) return setup();
+  ({ journal, t: tAcc, bal: balance, etats, res: resume, sav: sauvegarde })[tab]();
+}
+
+// ---------- départ ----------
+const PLACES = ["Lac Ramsey", "Val-Caron", "Chelmsford", "Azilda", "Capreol", "Hanmer", "Garson", "Lively", "Coniston", "Copper Cliff", "Minnow Lake", "Falconbridge", "Wahnapitae", "Dowling", "Val Thérèse", "Lac Nepahwin", "Moulin à fleur", "Onaping"];
+const WORDS = ["Huard", "Castor", "Bouleau", "Pin blanc", "Aurore boréale", "Grand Nord", "Nickel", "Lac Bleu", "Érable", "Caribou", "Orignal", "Étoile du Nord"];
+const KINDS_CO = ["Gestion", "Immeubles", "Habitations", "Logements", "Propriétés"];
+const FIRST = ["Mélanie", "Olivier", "Amira", "Jean-Luc", "Sofia", "Kofi", "Émilie", "Mathieu", "Léa", "Samuel", "Aïcha", "Nathan", "Chloé", "Gabriel", "Maya", "Hugo", "Inès", "Liam", "Rosalie", "Yanis", "Noémie", "Félix", "Fatou", "Antoine", "Jasmine", "Malik", "Camille", "Thomas"];
+const LAST = ["Roy", "Gagnon", "Lapointe", "Bélanger", "Ndiaye", "Tremblay", "Desjardins", "Lalonde", "Paquette", "Charbonneau", "Diallo", "Nguyen", "Côté", "Lavoie", "Bergeron", "Chartrand", "Mensah", "Haddad", "Larocque", "Séguin", "Pharand", "Bisson", "Cormier", "Leduc"];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const coName = () => Math.random() < .6 ? `${rnd(KINDS_CO)} ${rnd(PLACES)} enr.` : `${rnd(KINDS_CO)} ${rnd(WORDS)} enr.`;
+const owName = () => `${rnd(FIRST)} ${rnd(LAST)}`;
+const three = f => { const s = new Set(); while (s.size < 3) s.add(f()); return [...s]; };
+function setup() {
+  let team = 0, co = "", ow = "", cos = three(coName), ows = three(owName);
+  const pick = (id, list, sel) => `<div class="choices" id="${id}">${list.map(v => `<button data-v="${esc(v)}" aria-pressed="${v === sel}">${esc(v)}</button>`).join("")}<button class="reroll" data-r="1">Autres choix</button></div>`;
+  const draw = () => {
+    if (team) document.documentElement.style.setProperty("--tc", TEAMC[team - 1]);
+    $("main").innerHTML = `<h2>Ouvrir le livre de l'équipe</h2>
+    <div class="box"><p><b>1. Votre numéro d'équipe</b> (il est affiché à l'écran)</p>
+    <div class="teams">${TEAMC.map((c, i) => `<button data-i="${i + 1}" style="background:${c}" aria-pressed="${team === i + 1}">${i + 1}</button>`).join("")}</div>
+    <p><b>2. Choisissez le nom de votre entreprise</b></p>${pick("c-co", cos, co)}
+    <p><b>3. Choisissez le propriétaire</b> (une personne inventée)</p>${pick("c-ow", ows, ow)}
+    <p class="mute">Son nom servira pour les comptes « Nom – Capital » et « Nom – Prélèvements ».</p>
+    <div id="s-fb"></div><button class="main" id="s-go">Ouvrir le livre</button></div>
+    <p class="mute">Vous aviez déjà un livre sur un autre appareil? Ouvrez-le ici, puis allez à l'onglet Sauvegarde pour coller votre code de sauvegarde.</p>`;
+    document.querySelectorAll(".teams button").forEach(b => b.onclick = () => { team = +b.dataset.i; draw(); });
+    const wire = (id, set, reroll) => $(id).querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.r) reroll(); else set(b.dataset.v); draw(); });
+    wire("c-co", v => co = v, () => { cos = three(coName); co = ""; });
+    wire("c-ow", v => ow = v, () => { ows = three(owName); ow = ""; });
+    $("s-go").onclick = () => {
+      if (!team || !co || !ow) { $("s-fb").innerHTML = `<div class="fb bad">Choisissez un numéro d'équipe, un nom d'entreprise et un propriétaire.</div>`; return; }
+      L = { v: 1, team, company: co, owner: ow, entries: [], tries: {}, done: {} };
+      save(); render();
+    };
+  };
+  draw();
+}
+
+// ---------- journal ----------
+function journal() {
+  const m = $("main");
+  m.innerHTML = `<div class="box"><h2>Nouvelle opération</h2>
+    <label for="j-code"><b>Code affiché à l'écran</b></label>
+    <div class="row"><input id="j-code" class="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC-DEF-GHJ" maxlength="13" style="font-size:22px"><button class="main" id="j-open">Ouvrir</button></div>
+    <div id="j-fb"></div><div id="j-work"></div></div>
+    <h2>Journal général</h2><div id="j-list"></div>`;
+  $("j-open").onclick = openCode;
+  $("j-code").onkeydown = e => { if (e.key === "Enter") openCode(); };
+  if (cur) work(); else setTimeout(() => { if (!cur && $("j-code") && document.activeElement === document.body) $("j-code").focus(); }, 50);
+  list();
+}
+function openCode() {
+  const raw = $("j-code").value, fb = $("j-fb");
+  const f = C.decode(raw);
+  if (!f) { fb.innerHTML = `<div class="fb bad">Ce code n'existe pas. Vérifie chaque caractère (un code a 9 caractères).</div>`; return; }
+  const code = C.encode(f);
+  if (f.team !== L.team) { fb.innerHTML = `<div class="fb bad">Ce code appartient à l'équipe ${f.team}. Vous êtes l'équipe ${L.team}.</div>`; return; }
+  const dup = L.entries.findIndex(e => e.code === code);
+  if (dup >= 0) { fb.innerHTML = `<div class="fb hint">Cette opération est déjà inscrite (opération no ${dup + 1}).</div>`; return; }
+  fb.innerHTML = ""; cur = { code, f }; rows = 3; $("j-code").value = "";
+  work();
+}
+function work() {
+  const w = $("j-work"), f = cur.f, d = C.dateOf(f.day), tries = L.tries[cur.code] || 0;
+  w.innerHTML = `<div class="op">${esc(C.text(f))}<small>Date : ${d.long} · Code ${cur.code}</small></div>
+  <div class="grid"><div class="h">No</div><div class="h">Compte</div><div class="h n">Débit</div><div class="h n">Crédit</div>
+  ${Array.from({ length: rows }, (_, i) => `<input id="r${i}n" inputmode="numeric" maxlength="3" aria-label="Numéro de compte, ligne ${i + 1}"><div class="nm" id="r${i}nm"></div><input id="r${i}d" inputmode="decimal" class="n" aria-label="Débit, ligne ${i + 1}"><input id="r${i}c" inputmode="decimal" class="n" aria-label="Crédit, ligne ${i + 1}">`).join("")}</div>
+  <div class="row" style="margin-top:8px"><button id="w-add" ${rows >= 4 ? "disabled" : ""}>+ Ligne</button><button id="w-del" ${rows <= 2 ? "disabled" : ""}>− Ligne</button><button id="w-plan">${showPlan ? "Cacher" : "Voir"} le plan comptable</button></div>
+  <div id="w-plan-box">${showPlan ? planHTML() : ""}</div>
+  <label for="w-ex"><b>Explication</b> (une courte phrase)</label><input id="w-ex" maxlength="80" placeholder="Exemple : Loyer payé à l'équipe 3">
+  <div id="w-fb">${tries ? `<p class="mute">Essais déjà faits : ${tries}</p>` : ""}</div>
+  <div class="row"><button class="main" id="w-chk">Vérifier l'écriture</button><button id="w-cancel">Annuler</button></div>`;
+  for (let i = 0; i < rows; i++) {
+    const n = $("r" + i + "n");
+    n.oninput = () => { const no = +n.value; $("r" + i + "nm").textContent = n.value.length === 3 ? (C.ACC[no] ? name(no) : "Numéro inconnu") : ""; };
+    const cIn = $("r" + i + "c"); cIn.addEventListener("input", () => $("r" + i + "nm").classList.toggle("cr", cIn.value.trim() !== ""));
+  }
+  if (cur.keep) cur.keep.forEach((k, i) => { if (i < rows) { $("r" + i + "n").value = k.n; $("r" + i + "d").value = k.d; $("r" + i + "c").value = k.c; $("r" + i + "n").oninput(); } });
+  if (cur.ex) $("w-ex").value = cur.ex;
+  const keep = () => { cur.keep = Array.from({ length: rows }, (_, i) => ({ n: $("r" + i + "n").value, d: $("r" + i + "d").value, c: $("r" + i + "c").value })); cur.ex = $("w-ex").value; };
+  $("w-add").onclick = () => { keep(); rows++; work(); };
+  $("w-del").onclick = () => { keep(); rows--; work(); };
+  $("w-plan").onclick = () => { keep(); showPlan = !showPlan; work(); };
+  $("w-cancel").onclick = () => { cur = null; journal(); };
+  $("w-chk").onclick = () => { keep(); check(); };
+  $("r0n").focus();
+}
+const planHTML = () => `<div class="plan">${C.NOS.map(no => `<div><b>${no}</b> ${esc(name(no))}</div>`).join("")}</div><p class="mute">1 _ _ actif · 2 _ _ passif · 3 _ _ capitaux propres · 4 _ _ produits · 6 _ _ charges</p>`;
+function check() {
+  const fb = $("w-fb"), exp = C.lines(cur.f);
+  const mine = cur.keep.map(k => ({ no: +k.n, d: num(k.d) || 0, c: num(k.c) || 0, raw: k })).filter(r => r.raw.n || r.raw.d || r.raw.c);
+  const say = (cls, t) => fb.innerHTML = `<div class="fb ${cls}">${t}</div>`;
+  // erreurs de forme : ne comptent pas comme un essai
+  if (mine.length < 2) return say("bad", "Une écriture touche au moins deux comptes.");
+  for (const r of mine) {
+    if (!C.ACC[r.no]) return say("bad", `Le numéro « ${esc(r.raw.n)} » n'est pas dans le plan comptable.`);
+    if (isNaN(r.d) || isNaN(r.c)) return say("bad", "Écris les montants avec des chiffres seulement.");
+    if ((r.d && r.c) || (!r.d && !r.c)) return say("bad", `${esc(name(r.no))} : écris un montant au débit OU au crédit, pas les deux.`);
+  }
+  const D = mine.reduce((s, r) => s + r.d, 0), Cr = mine.reduce((s, r) => s + r.c, 0);
+  if (Math.abs(D - Cr) > 0.001) return say("bad", `Ton écriture n'est pas équilibrée : débits ${$m(D)}, crédits ${$m(Cr)}.`);
+  const firstC = mine.findIndex(r => r.c); if (mine.slice(firstC).some(r => r.d)) return say("bad", "Rappel du format : les débits d'abord, les crédits ensuite.");
+  if (!$("w-ex").value.trim()) return say("bad", "Écris une courte explication sous l'écriture.");
+  // comparaison
+  const net = a => { const o = {}; for (const r of a) o[r.no] = (o[r.no] || 0) + r.d - r.c; return o; };
+  const E = net(exp.map(([no, d, c]) => ({ no, d, c }))), M = net(mine);
+  const keys = new Set([...Object.keys(E), ...Object.keys(M)]);
+  let ok = [...keys].every(k => Math.abs((E[k] || 0) - (M[k] || 0)) < 0.001) && mine.length === exp.length;
+  const tries = (L.tries[cur.code] || 0) + 1; L.tries[cur.code] = tries; save();
+  if (ok) return record(tries === 1 ? 1 : tries === 2 ? 2 : 3, mine);
+  // diagnostic
+  const extra = Object.keys(M).filter(k => !(k in E)), missing = Object.keys(E).filter(k => !(k in M));
+  const flipped = Object.keys(E).filter(k => k in M && Math.sign(E[k]) !== Math.sign(M[k]));
+  const amt = Object.keys(E).filter(k => k in M && Math.sign(E[k]) === Math.sign(M[k]) && Math.abs(E[k] - M[k]) > 0.001);
+  let gen, spec;
+  if (extra.length || missing.length) { gen = `Au moins un compte n'est pas le bon. Cette opération touche ${exp.length} compte${exp.length > 1 ? "s" : ""}.`; spec = extra.length ? `Le compte ${extra[0]} ${esc(name(+extra[0]))} n'est pas touché par cette opération. Relis-la : quel compte reçoit ou donne la valeur?` : `Il manque un compte. Indice : il commence par ${String(missing[0])[0]} (bloc ${blockName(+missing[0])}).`; }
+  else if (flipped.length) { gen = "Les bons comptes, mais au moins un est du mauvais côté (débit ou crédit)."; spec = `Vérifie le côté de ${esc(name(+flipped[0]))} : ce compte augmente-t-il ou diminue-t-il ici?`; }
+  else if (amt.length) { gen = "Les bons comptes du bon côté, mais un montant est faux."; spec = `Vérifie le montant de ${esc(name(+amt[0]))}.`; }
+  else { gen = "Vérifie le nombre de lignes : un compte est peut-être écrit deux fois."; spec = gen; }
+  if (tries === 1) say("bad", "Pas encore. " + gen + " Essaie encore.");
+  else if (tries === 2) say("hint", "Indice : " + spec + " Dernier essai avant le corrigé.");
+  else {
+    fb.innerHTML = `<div class="fb bad">Voici le corrigé. Lis-le, puis inscris-le.</div>
+    <div class="scroll"><table><tr><th>Compte</th><th>No</th><th class="n">Débit</th><th class="n">Crédit</th></tr>${exp.map(([no, d, c]) => `<tr><td class="${c ? "cr" : ""}">${esc(name(no))}</td><td>${no}</td><td class="n">${d ? $m(d) : ""}</td><td class="n">${c ? $m(c) : ""}</td></tr>`).join("")}</table></div>
+    <p class="mute">Pourquoi? ${esc(why(exp))}</p><button class="main" id="w-take">J'ai compris : j'inscris le corrigé</button>`;
+    $("w-chk").style.display = "none";
+    $("w-take").onclick = () => record("c", exp.map(([no, d, c]) => ({ no, d, c })));
+  }
+}
+const blockName = no => ({ 1: "actif", 2: "passif", 3: "capitaux propres", 4: "produits", 6: "charges" })[String(no)[0]];
+function why(exp) {
+  return exp.map(([no, d, c]) => {
+    const k = C.kind(no), up = (d > 0) === C.debitNormal(no);
+    const what = { A: "un actif qui", P: "un passif qui", C: "le capital, qui", R: "les retraits du propriétaire, qui", PR: "un produit qui", CH: "une charge qui" }[k];
+    const pl = k === "R";
+    return `${name(no)} : ${what} ${up ? (pl ? "augmentent" : "augmente") : (pl ? "diminuent" : "diminue")}, donc ${d ? "débit" : "crédit"}.`;
+  }).join(" ");
+}
+function record(how, mine) {
+  L.entries.push({ code: cur.code, f: cur.f, lines: C.lines(cur.f), expl: cur.ex || C.T[cur.f.t].ex, how });
+  delete L.tries[cur.code]; L.done = {}; save();
+  const n = L.entries.length; cur = null;
+  header(); journal();
+  $("j-fb").innerHTML = `<div class="fb ok">${how === 1 ? "Bravo! Réussi du premier coup." : how === 2 ? "Réussi au deuxième essai." : how === 3 ? "Réussi au troisième essai." : "Corrigé inscrit."} Opération no ${n} ajoutée au journal et reportée aux comptes en T.</div>`;
+}
+function list() {
+  const el = $("j-list");
+  if (!L.entries.length) { el.innerHTML = `<p class="mute">Aucune écriture pour l'instant. Commencez par le code de votre investissement de départ.</p>`; return; }
+  const B = { 1: '<span class="badge b1">1er essai</span>', 2: '<span class="badge b2">2e essai</span>', 3: '<span class="badge b2">3e essai</span>', c: '<span class="badge bc">corrigé</span>' };
+  el.innerHTML = `<div class="scroll"><table><tr><th>Date</th><th>Intitulé des comptes et explication</th><th>No</th><th class="n">Débit</th><th class="n">Crédit</th></tr>
+  ${L.entries.map((e, i) => {
+    const d = C.dateOf(e.f.day).short, ls = e.lines.slice().sort((a, b) => (b[1] > 0) - (a[1] > 0));
+    return ls.map(([no, dt, ct], k) => `<tr><td>${k === 0 ? d : ""}</td><td class="${ct ? "cr" : ""}">${esc(name(no))}${k === 0 ? B[e.how] : ""}</td><td>${no}</td><td class="n">${dt ? $m(dt) : ""}</td><td class="n">${ct ? $m(ct) : ""}</td></tr>`).join("") +
+      `<tr><td></td><td class="ex">${esc(e.expl)}</td><td></td><td></td><td></td></tr>${i < L.entries.length - 1 ? `<tr><td colspan="5" style="height:14px;border-left:0;border-right:0"></td></tr>` : ""}`;
+  }).join("")}</table></div>`;
+}
+
+// ---------- comptes en T ----------
+function tAcc() {
+  const nos = usedNos();
+  $("main").innerHTML = `<h2>Comptes en T</h2><p class="mute">Chaque écriture validée est reportée ici : (jour) montant. À vous de calculer le solde de chaque compte pour la balance.</p>
+  ${nos.length ? `<div class="ts">${nos.map(no => {
+    const dt = [], ct = [];
+    L.entries.forEach(e => e.lines.forEach(([n, d, c]) => { if (n === no) { if (d) dt.push(`(${e.f.day > 31 ? C.dateOf(e.f.day).short : e.f.day}) ${$m(d)}`); if (c) ct.push(`(${e.f.day > 31 ? C.dateOf(e.f.day).short : e.f.day}) ${$m(c)}`); } }));
+    return `<div class="t"><h4>${esc(name(no))} (${no})</h4><div class="cols"><div><div class="lbl">Débit</div>${dt.join("<br>")}</div><div><div class="lbl">Crédit</div>${ct.join("<br>")}</div></div></div>`;
+  }).join("")}</div>` : `<p>Aucun compte pour l'instant.</p>`}`;
+}
+
+// ---------- balance ----------
+function balance() {
+  const nos = usedNos(), b = books(), d = lastDate();
+  if (!nos.length) { $("main").innerHTML = `<h2>Balance de vérification</h2><p>Inscrivez d'abord des opérations.</p>`; return; }
+  $("main").innerHTML = `<h2>Balance de vérification</h2>
+  <p class="mute">Calculez le solde de chaque compte en T et écrivez-le dans la bonne colonne. Un compte dont le solde est zéro reste vide.</p>
+  <div class="stmt"><div class="hd">${esc(L.company)}<br>Balance de vérification<br>Au ${d.long}</div>
+  <div class="scroll"><table><tr><th>No</th><th>Compte</th><th class="n">Débit</th><th class="n">Crédit</th></tr>
+  ${nos.map(no => `<tr><td>${no}</td><td>${esc(name(no))}</td><td><input id="b${no}d" inputmode="decimal" class="n" aria-label="${esc(name(no))}, débit"></td><td><input id="b${no}c" inputmode="decimal" class="n" aria-label="${esc(name(no))}, crédit"></td></tr>`).join("")}
+  <tr><th></th><th>Totaux</th><th class="n" id="b-td"></th><th class="n" id="b-tc"></th></tr></table></div></div>
+  <div id="b-fb">${L.done.bal ? `<div class="fb ok">Balance réussie. Passez aux états financiers.</div>` : ""}</div><button class="main" id="b-chk">Vérifier la balance</button>`;
+  const ins = [...document.querySelectorAll("#main input")];
+  if (L.done.balIn) for (const [id, v] of Object.entries(L.done.balIn)) if ($(id)) $(id).value = v;
+  const tot = () => { let D = 0, Cr = 0; nos.forEach(no => { D += num($("b" + no + "d").value) || 0; Cr += num($("b" + no + "c").value) || 0; }); $("b-td").textContent = $m(D); $("b-tc").textContent = $m(Cr); return [D, Cr]; };
+  ins.forEach(i => i.oninput = () => { L.done.balIn = Object.fromEntries(ins.map(x => [x.id, x.value])); save(); tot(); });
+  tot();
+  $("b-chk").onclick = () => {
+    let bad = 0;
+    nos.forEach(no => {
+      const v = b[no], dI = $("b" + no + "d"), cI = $("b" + no + "c"), dv = num(dI.value) || 0, cv = num(cI.value) || 0;
+      const good = Math.abs(dv - (v > 0 ? v : 0)) < .001 && Math.abs(cv - (v < 0 ? -v : 0)) < .001;
+      [dI, cI].forEach(x => { x.classList.toggle("bad", !good); x.classList.toggle("good", good); });
+      if (!good) bad++;
+    });
+    const [D, Cr] = tot();
+    L.done.balTries = (L.done.balTries || 0) + 1;
+    if (!bad) { L.done.bal = true; save(); $("b-fb").innerHTML = `<div class="fb ok">Balance réussie : débits ${$m(D)} = crédits ${$m(Cr)}. Passez aux états financiers.</div>`; }
+    else { save(); $("b-fb").innerHTML = `<div class="fb bad">${bad} solde${bad > 1 ? "s" : ""} à revoir (en rouge). Recompte le compte en T : total des débits moins total des crédits, et le solde va du côté le plus gros.</div>`; }
+  };
+}
+
+// ---------- états financiers ----------
+const KINDS = [["", "Choisir…"], ["PR", "Produit (état des résultats)"], ["CH", "Charge (état des résultats)"], ["C", "Capital (état de l'avoir)"], ["R", "Prélèvements (état de l'avoir)"], ["A", "Actif (bilan)"], ["P", "Passif (bilan)"]];
+function etats() {
+  const m = $("main");
+  if (!L.done.bal) { m.innerHTML = `<h2>États financiers</h2><div class="lock">Réussissez d'abord votre balance de vérification (onglet Balance). Les états financiers se font à partir des soldes de la balance.</div>`; return; }
+  const F = figures(), b = F.b, nos = usedNos().filter(no => b[no]), d = lastDate();
+  const st = L.done.st || (L.done.st = {});
+  const inp = (id, lbl) => `<input id="${id}" inputmode="decimal" class="n" aria-label="${esc(lbl)}" value="${esc(st[id] || "")}">`;
+  const line = (cls, lbl, id) => `<div class="sl ${cls}"><div>${lbl}</div><div>${id ? inp(id, lbl) : ""}</div></div>`;
+  const byK = k => nos.filter(no => C.kind(no) === k);
+  const step = (n, title, ok) => `<h3>${n}. ${title} ${ok ? '<span class="badge b1">réussi</span>' : ""}</h3>`;
+  let h = `<h2>États financiers</h2><p class="mute">Les montants viennent de votre balance. Faites les étapes dans l'ordre.</p>`;
+  h += step(1, "Classer chaque compte", L.done.cls) + `<div class="box"><p class="mute">Pour chaque compte de votre balance : dans quel état financier va-t-il?</p>${nos.map(no => `<div class="cls"><div><b>${no} ${esc(name(no))}</b><small>Solde : ${$m(Math.abs(b[no]))}</small></div><select id="k${no}" aria-label="Classement de ${esc(name(no))}">${KINDS.map(([v, t]) => `<option value="${v}" ${st["k" + no] === v ? "selected" : ""}>${t}</option>`).join("")}</select></div>`).join("")}<div id="f-cls"></div><button class="main" data-chk="cls">Vérifier le classement</button></div>`;
+  if (L.done.cls) {
+    h += step(2, "État des résultats", L.done.er) + `<div class="stmt"><div class="hd">${esc(L.company)}<br>État des résultats<br>Pour la période terminée le ${d.long}</div>
+    ${line("sec", "Produits")}${byK("PR").map(no => line("in", esc(name(no)), "e" + no)).join("")}${line("tot", "Total des produits", "e-tp")}
+    ${line("sec", "Charges")}${byK("CH").map(no => line("in", esc(name(no)), "e" + no)).join("")}${line("tot", "Total des charges", "e-tc")}
+    <div class="sl tot"><div><select id="e-bnl" aria-label="Bénéfice ou perte" style="max-width:260px">${["", "Bénéfice net", "Perte nette"].map(v => `<option ${st["e-bnl"] === v ? "selected" : ""}>${v || "Bénéfice net ou perte nette?"}</option>`).join("")}</select></div><div>${inp("e-bn", "Bénéfice net ou perte nette")}</div></div>
+    </div><div id="f-er"></div><button class="main" data-chk="er">Vérifier l'état des résultats</button>`;
+  }
+  if (L.done.er) {
+    h += step(3, "État de l'avoir du propriétaire", L.done.av) + `<div class="stmt"><div class="hd">${esc(L.company)}<br>État de l'avoir du propriétaire<br>Pour la période terminée le ${d.long}</div>
+    ${line("", esc(L.owner) + " – Capital au début", "a-deb")}${F.inv ? line("", "Plus : investissements de la période", "a-inv") : ""}
+    ${line("", F.bn >= 0 ? "Plus : bénéfice net" : "Moins : perte nette", "a-bn")}${line("", "Moins : prélèvements", "a-pr")}
+    ${line("tot", esc(L.owner) + " – Capital au " + d.long, "a-fin")}</div><div id="f-av"></div><button class="main" data-chk="av">Vérifier l'état de l'avoir</button>`;
+  }
+  if (L.done.av) {
+    h += step(4, "Bilan", L.done.bi) + `<div class="stmt"><div class="hd">${esc(L.company)}<br>Bilan<br>Au ${d.long}</div>
+    ${line("sec", "Actif")}${byK("A").map(no => line("in", esc(name(no)), "i" + no)).join("")}${line("tot", "Total de l'actif", "i-ta")}
+    ${line("sec", "Passif")}${byK("P").map(no => line("in", esc(name(no)), "i" + no)).join("")}${line("tot", "Total du passif", "i-tp")}
+    ${line("sec", "Capitaux propres")}${line("in", esc(L.owner) + " – Capital au " + d.long, "i-cap")}${line("tot", "Total du passif et des capitaux propres", "i-tpc")}
+    </div><div id="f-bi"></div><button class="main" data-chk="bi">Vérifier le bilan</button>`;
+  }
+  if (L.done.bi) h += `<div class="fb ok">Les trois états financiers sont réussis. Montrez l'onglet Résumé à votre enseignant.</div>`;
+  m.innerHTML = h;
+  m.querySelectorAll("input,select").forEach(x => x.onchange = x.oninput = () => { st[x.id] = x.value; save(); });
+  const mark = (id, good) => { const x = $(id); if (x) { x.classList.toggle("bad", !good); x.classList.toggle("good", good); } return good; };
+  const eq = (id, v) => mark(id, Math.abs((num($(id).value) ?? NaN) - v) < .001);
+  const done = (k, ok, msgOk, msgBad) => { L.done[k + "T"] = (L.done[k + "T"] || 0) + 1; if (ok) { L.done[k] = true; save(); etats(); } else { save(); $("f-" + k).innerHTML = `<div class="fb bad">${msgBad}</div>`; } };
+  m.querySelectorAll("[data-chk]").forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.chk;
+    if (k === "cls") { const r = nos.map(no => mark("k" + no, $("k" + no).value === C.kind(no))); done("cls", r.every(Boolean), "", `${r.filter(x => !x).length} compte(s) mal classé(s), en rouge. Indice : regarde le premier chiffre du numéro.`); }
+    if (k === "er") { const r = [...byK("PR"), ...byK("CH")].map(no => eq("e" + no, Math.abs(b[no]))); r.push(eq("e-tp", F.prod), eq("e-tc", F.ch), eq("e-bn", Math.abs(F.bn)), mark("e-bnl", $("e-bnl").value === (F.bn >= 0 ? "Bénéfice net" : "Perte nette"))); done("er", r.every(Boolean), "", "Des montants sont à revoir (en rouge). Produits moins charges = bénéfice net (ou perte nette si les charges sont plus grandes)."); }
+    if (k === "av") { const r = [eq("a-deb", F.capDeb), eq("a-bn", Math.abs(F.bn)), eq("a-pr", F.prel), eq("a-fin", F.capFin)]; if (F.inv) r.push(eq("a-inv", F.inv)); done("av", r.every(Boolean), "", "À revoir (en rouge). Le capital au début est l'investissement de départ; les investissements faits pendant la partie s'ajoutent sur une ligne à part."); }
+    if (k === "bi") { const r = [...byK("A"), ...byK("P")].map(no => eq("i" + no, Math.abs(b[no]))); r.push(eq("i-ta", F.actif), eq("i-tp", F.passif), eq("i-cap", F.capFin), eq("i-tpc", F.passif + F.capFin)); done("bi", r.every(Boolean), "", "À revoir (en rouge). Le capital du bilan vient de l'état de l'avoir, et le total de l'actif doit égaler le total du passif et des capitaux propres."); }
+  });
+}
+
+// ---------- résumé ----------
+function resume() {
+  const E = L.entries, n = E.length, c = k => E.filter(e => e.how === k).length, F = figures();
+  $("main").innerHTML = `<h2>Résumé pour l'enseignant</h2>
+  <p><b>${esc(L.company)}</b> · équipe ${L.team} · propriétaire : ${esc(L.owner)}</p>
+  <div class="pills"><div class="pill">Opérations inscrites<b>${n}</b></div><div class="pill">Réussies du 1er coup<b>${c(1)}</b>${n ? Math.round(c(1) / n * 100) + " %" : ""}</div><div class="pill">2e ou 3e essai<b>${c(2) + c(3)}</b></div><div class="pill">Corrigé affiché<b>${c("c")}</b></div></div>
+  <h3>Fin de partie</h3>
+  <div class="scroll"><table><tr><th>Étape</th><th>Statut</th><th>Vérifications</th></tr>
+  ${[["Balance de vérification", "bal", "balTries"], ["Classement des comptes", "cls", "clsT"], ["État des résultats", "er", "erT"], ["État de l'avoir", "av", "avT"], ["Bilan", "bi", "biT"]].map(([t, k, tk]) => `<tr><td>${t}</td><td>${L.done[k] ? "✓ réussi" : "à faire"}</td><td>${L.done[tk] || 0}</td></tr>`).join("")}</table></div>
+  ${L.done.bi ? `<h3>Chiffres clés</h3><div class="pills"><div class="pill">${F.bn >= 0 ? "Bénéfice net" : "Perte nette"}<b>${$m(Math.abs(F.bn))}</b></div><div class="pill">Capital à la fin<b>${$m(F.capFin)}</b></div><div class="pill">Total de l'actif<b>${$m(F.actif)}</b></div></div>` : ""}`;
+}
+
+// ---------- sauvegarde ----------
+function sauvegarde() {
+  const code = btoa(unescape(encodeURIComponent(JSON.stringify(L))));
+  $("main").innerHTML = `<h2>Sauvegarde</h2>
+  <div class="box"><p>Le livre se sauvegarde tout seul sur cet appareil. Pour continuer sur un autre appareil, ou par précaution à la fin de la période, copiez ce code et gardez-le (courriel, document, Classroom).</p>
+  <textarea id="v-out" rows="4" readonly style="font-size:13px">${code}</textarea><div class="row" style="margin-top:8px"><button class="main" id="v-copy">Copier le code</button></div><div id="v-fb1"></div></div>
+  <div class="box"><p><b>Restaurer un livre</b> : collez un code de sauvegarde.</p><textarea id="v-in" rows="4" style="font-size:13px"></textarea><div class="row" style="margin-top:8px"><button id="v-load">Restaurer</button></div><div id="v-fb2"></div></div>
+  <div class="box"><p><b>Recommencer</b> : efface le livre de cet appareil.</p><button id="v-reset">Effacer le livre</button></div>`;
+  $("v-copy").onclick = async () => { try { await navigator.clipboard.writeText(code); $("v-fb1").innerHTML = `<div class="fb ok">Code copié.</div>`; } catch (e) { $("v-out").select(); $("v-fb1").innerHTML = `<div class="fb hint">Le code est sélectionné : copiez-le avec Ctrl+C (ou appui long).</div>`; } };
+  $("v-load").onclick = () => { try { const o = JSON.parse(decodeURIComponent(escape(atob($("v-in").value.trim())))); if (o.v !== 1 || !Array.isArray(o.entries)) throw 0;
+    const okCo = KINDS_CO.some(k => [...PLACES, ...WORDS].some(p => o.company === `${k} ${p} enr.`)), okOw = FIRST.some(f => LAST.some(l => o.owner === `${f} ${l}`));
+    if (!okCo || !okOw) throw 0; L = o; save(); tab = "journal"; render(); } catch (e) { $("v-fb2").innerHTML = `<div class="fb bad">Ce code de sauvegarde n'est pas valide.</div>`; } };
+  $("v-reset").onclick = () => ask("Effacer tout le livre de cet appareil? Gardez d'abord votre code de sauvegarde.", () => { try { localStorage.removeItem(KEY); } catch (e) {} L = null; tab = "journal"; render(); });
+}
+function ask(q, yes) {
+  const md = $("modal");
+  $("mbox").innerHTML = `<p>${esc(q)}</p><div class="row"><button class="main" id="q-y">Oui</button><button id="q-n">Non</button></div>`;
+  md.classList.add("on");
+  $("q-y").onclick = () => { md.classList.remove("on"); yes(); };
+  $("q-n").onclick = () => md.classList.remove("on");
+}
+render();
+}
+</script>
+</body>
+</html>
